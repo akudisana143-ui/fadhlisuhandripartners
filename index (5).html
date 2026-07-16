@@ -1,0 +1,1935 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fadhli Suhandrie & Partners — Firma Hukum | Profesional Berintegritas</title>
+<meta name="description" content="Fadhli Suhandrie & Partners — Firma hukum di Jakarta Selatan. Advokat dan Konsultan Hukum. Profesional Berintegritas.">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap">
+
+<script src='https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js'></script>
+<script src='https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js'></script>
+<script src='https://cdn.jsdelivr.net/npm/lenis@1.3.13/dist/lenis.min.js'></script>
+
+<style>
+:root {
+  --jungle-deep: #05140A;
+  --jungle-primary: #0D2818;
+  --jungle-mid: #0a1f12;
+  --jungle-secondary: #1A4D2E;
+  --gold: #C9A227;
+  --gold-light: #D4AF37;
+  --gold-dark: #B8860B;
+  --ivory: #F5F5DC;
+  --moss: #8FBC8F;
+  --hairline: rgba(245, 245, 220, 0.12);
+  --hairline-strong: rgba(245, 245, 220, 0.22);
+  --ease-quiet: cubic-bezier(.22, 1, .36, 1);
+  --ease-precise: cubic-bezier(.4, 0, .2, 1);
+  --ease-emphasis: cubic-bezier(.16, 1, .3, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  font-weight: 300;
+  background: var(--jungle-deep);
+  color: var(--ivory);
+  line-height: 1.6;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; color: inherit; }
+ul { list-style: none; }
+
+::selection { background: var(--gold); color: var(--jungle-deep); }
+
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--jungle-deep); }
+::-webkit-scrollbar-thumb { background: var(--jungle-secondary); border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--gold-dark); }
+
+.serif { font-family: 'Cormorant Garamond', serif; }
+
+/* Eyebrow with self-drawing rule */
+.eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.85rem;
+  font-family: 'Inter', sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--gold);
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 600ms var(--ease-quiet), transform 600ms var(--ease-quiet);
+}
+.is-in .eyebrow {
+  opacity: 1;
+  transform: none;
+  transition-delay: 100ms;
+}
+.eyebrow::after {
+  content: '';
+  display: inline-block;
+  width: 0;
+  height: 1px;
+  background: currentColor;
+  transition: width 800ms var(--ease-quiet) 500ms;
+}
+.is-in .eyebrow::after { width: 2.5rem; }
+
+/* Line mask rise */
+.line-mask { display: block; overflow: hidden; }
+.line-mask .inner {
+  display: block;
+  transform: translateY(110%);
+  transition: transform 1200ms var(--ease-quiet);
+  transition-delay: calc(var(--i, 0) * 140ms);
+}
+.is-in .line-mask .inner { transform: translateY(0); }
+
+/* Fade up */
+.fade-up {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 900ms var(--ease-quiet), transform 900ms var(--ease-quiet);
+}
+.is-in .fade-up {
+  opacity: 1;
+  transform: none;
+  transition-delay: calc(var(--i, 0) * 100ms + 200ms);
+}
+
+/* Navigation */
+.nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 100;
+  padding: 1.5rem 2rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: transparent;
+  transition: background 600ms var(--ease-quiet), padding 400ms var(--ease-quiet), border-color 400ms var(--ease-quiet);
+  border-bottom: 1px solid transparent;
+}
+.nav.scrolled {
+  background: rgba(5, 20, 10, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  padding: 1rem 2rem;
+  border-bottom-color: var(--hairline);
+}
+.nav-logo {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: var(--ivory);
+  letter-spacing: 0.02em;
+}
+.nav-logo span {
+  color: var(--gold);
+  font-style: italic;
+  margin: 0 0.15em;
+  font-weight: 400;
+}
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+}
+.nav-links a {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ivory);
+  opacity: 0.65;
+  transition: opacity 300ms var(--ease-quiet), color 300ms var(--ease-quiet);
+  position: relative;
+  padding: 0.5rem 0;
+}
+.nav-links a:hover { opacity: 1; color: var(--gold); }
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 1px;
+  background: var(--gold);
+  transition: width 400ms var(--ease-quiet);
+}
+.nav-links a:hover::after { width: 100%; }
+.nav-cta {
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--jungle-deep);
+  background: var(--gold);
+  padding: 0.75rem 1.5rem;
+  border-radius: 999px;
+  transition: background 300ms var(--ease-quiet), transform 300ms var(--ease-quiet);
+}
+.nav-cta:hover { background: var(--gold-light); transform: translateY(-1px); }
+@media (max-width: 1024px) { .nav-links { display: none; } }
+@media (max-width: 600px) {
+  .nav { padding: 1rem 1.25rem; }
+  .nav-cta { padding: 0.6rem 1.1rem; font-size: 10px; }
+  .nav-logo { font-size: 1.25rem; }
+}
+
+/* Hero */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  padding: 8rem 2rem 5rem;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 70% 30%, rgba(26, 77, 46, 0.4), transparent 60%),
+    radial-gradient(ellipse at 20% 80%, rgba(13, 40, 24, 0.7), transparent 70%),
+    var(--jungle-deep);
+}
+.hero-grid {
+  position: relative;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  gap: 4rem;
+  align-items: center;
+  max-width: 1400px;
+  margin: 0 auto;
+  width: 100%;
+}
+.hero-content { position: relative; }
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3rem, 8vw, 7rem);
+  font-weight: 500;
+  line-height: 0.92;
+  letter-spacing: -0.02em;
+  color: var(--ivory);
+  margin: 1.5rem 0;
+}
+.hero-title em {
+  font-style: italic;
+  font-weight: 400;
+  color: var(--gold);
+}
+.hero-slogan {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(1.25rem, 2.5vw, 2rem);
+  color: var(--moss);
+  font-weight: 400;
+  margin: 1.5rem 0 2.5rem;
+  letter-spacing: 0.01em;
+}
+.hero-slogan::before { content: '— '; color: var(--gold); }
+.hero-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ivory);
+  opacity: 0.7;
+}
+.hero-meta .dot { color: var(--gold); }
+.hero-portrait-wrap {
+  position: relative;
+  aspect-ratio: 3/4;
+  max-width: 460px;
+  margin-left: auto;
+}
+.hero-portrait {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 2px;
+  box-shadow: 0 40px 80px -20px rgba(0,0,0,0.7);
+}
+.hero-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  animation: kenburns 22s ease-in-out infinite alternate;
+}
+@keyframes kenburns {
+  0%   { transform: scale(1.08) translate(-1.5%, -1%); }
+  100% { transform: scale(1.18) translate(1.5%, 1%); }
+}
+.hero-portrait-frame {
+  position: absolute;
+  inset: -1.5rem;
+  border: 1px solid var(--hairline-strong);
+  border-radius: 2px;
+  pointer-events: none;
+  z-index: -1;
+}
+.hero-portrait-label {
+  position: absolute;
+  bottom: -2.25rem;
+  left: 0;
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--moss);
+  opacity: 0.7;
+}
+
+/* Scattered leaves */
+.leaf {
+  position: absolute;
+  pointer-events: none;
+  opacity: 0;
+  transition: transform 1200ms cubic-bezier(.34,1.56,.64,1), opacity 1200ms cubic-bezier(.34,1.56,.64,1);
+  z-index: 3;
+}
+.leaf.in { opacity: 1; }
+.leaf-card {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(13, 40, 24, 0.55);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--hairline-strong);
+  padding: 1rem 1.25rem;
+  text-align: center;
+  border-radius: 2px;
+  box-shadow: 0 20px 40px -10px rgba(0,0,0,0.5);
+}
+.leaf-card .latin {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.5rem;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+.leaf-card .sub {
+  font-size: 9px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--ivory);
+  opacity: 0.7;
+}
+.leaf.sway .leaf-card {
+  animation: leaf-sway 5s ease-in-out infinite;
+  transform-origin: 50% 0%;
+}
+@keyframes leaf-sway {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2deg); }
+}
+.leaf-1 { top: 18%; left: 3%; width: 140px; height: 110px; }
+.leaf-2 { top: 12%; right: 6%; width: 120px; height: 95px; }
+.leaf-3 { bottom: 22%; left: 5%; width: 110px; height: 90px; }
+.leaf-4 { top: 42%; right: 38%; width: 95px; height: 80px; }
+.leaf-5 { bottom: 8%; right: 4%; width: 130px; height: 100px; }
+
+.hero-scroll {
+  position: absolute;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  z-index: 4;
+  opacity: 0.6;
+}
+.hero-scroll-text {
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--ivory);
+}
+.hero-scroll-line {
+  width: 1px;
+  height: 40px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  animation: scroll-pulse 2.5s ease-in-out infinite;
+}
+@keyframes scroll-pulse {
+  0%, 100% { transform: scaleY(0.6); opacity: 0.4; }
+  50% { transform: scaleY(1); opacity: 1; }
+}
+
+@media (max-width: 900px) {
+  .hero { padding: 7rem 1.5rem 4rem; }
+  .hero-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .hero-portrait-wrap { max-width: 300px; margin: 0 auto; }
+  .leaf-2, .leaf-4, .leaf-5 { display: none; }
+  .leaf-1 { top: 8%; left: 5%; width: 100px; height: 80px; }
+  .leaf-3 { bottom: 4%; right: 5%; left: auto; width: 100px; height: 80px; }
+}
+
+/* Section base */
+section { position: relative; padding: 8rem 2rem; }
+.container { max-width: 1400px; margin: 0 auto; width: 100%; }
+.container-narrow { max-width: 860px; margin: 0 auto; }
+.section-header { margin-bottom: 5rem; }
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  color: var(--ivory);
+  margin-top: 1.5rem;
+}
+.section-title em {
+  font-style: italic;
+  color: var(--gold);
+  font-weight: 400;
+}
+.section-intro {
+  font-size: 1.05rem;
+  line-height: 1.7;
+  color: var(--ivory);
+  opacity: 0.75;
+  max-width: 580px;
+  margin-top: 2rem;
+}
+@media (max-width: 700px) {
+  section { padding: 5rem 1.5rem; }
+}
+
+/* Firm intro */
+.firm-intro {
+  background: var(--jungle-primary);
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+}
+.firm-intro-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: start;
+}
+.firm-intro-stat {
+  border-top: 1px solid var(--hairline);
+  padding-top: 1.5rem;
+  margin-top: 2rem;
+  display: flex;
+  gap: 3rem;
+}
+.firm-intro-stat-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 3rem;
+  font-weight: 400;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+.firm-intro-stat-label {
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ivory);
+  opacity: 0.7;
+}
+@media (max-width: 900px) {
+  .firm-intro-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .firm-intro-stat { flex-direction: column; gap: 1.5rem; }
+}
+
+/* Philosophy quote */
+.philosophy {
+  background: var(--jungle-deep);
+  border-bottom: 1px solid var(--hairline);
+  padding: 10rem 2rem;
+  text-align: center;
+}
+.philosophy-quote {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.75rem, 4vw, 3rem);
+  font-style: italic;
+  font-weight: 400;
+  line-height: 1.3;
+  color: var(--ivory);
+  max-width: 920px;
+  margin: 0 auto;
+  position: relative;
+}
+.philosophy-quote::before, .philosophy-quote::after {
+  content: '';
+  display: block;
+  width: 3rem;
+  height: 1px;
+  background: var(--gold);
+  margin: 2rem auto;
+}
+.philosophy-attr {
+  font-family: 'Inter', sans-serif;
+  font-style: normal;
+  font-size: 11px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--moss);
+  margin-top: 1rem;
+}
+
+/* Founder */
+.founder { background: var(--jungle-deep); }
+.founder-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.3fr;
+  gap: 5rem;
+  align-items: start;
+}
+.founder-portrait-wrap {
+  position: sticky;
+  top: 8rem;
+}
+.founder-portrait {
+  position: relative;
+  aspect-ratio: 3/4;
+  overflow: hidden;
+  border-radius: 2px;
+  box-shadow: 0 40px 80px -20px rgba(0,0,0,0.7);
+}
+.founder-portrait img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  animation: kenburns-soft 18s ease-in-out infinite alternate;
+}
+@keyframes kenburns-soft {
+  0%   { transform: scale(1.05); }
+  100% { transform: scale(1.12); }
+}
+.founder-portrait-badge {
+  position: absolute;
+  top: -2rem;
+  right: -2rem;
+  width: 110px;
+  height: 110px;
+  z-index: 2;
+}
+.founder-portrait-badge svg {
+  width: 100%;
+  height: 100%;
+  animation: spin-cw 22s linear infinite;
+}
+.founder-portrait-badge text {
+  fill: var(--gold);
+  font-family: 'Inter', sans-serif;
+  font-size: 7px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  font-weight: 500;
+}
+@keyframes spin-cw {
+  from { transform: rotate(0); }
+  to { transform: rotate(360deg); }
+}
+.founder-portrait-caption {
+  margin-top: 1.5rem;
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--moss);
+  opacity: 0.7;
+  text-align: center;
+}
+.founder-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 400;
+  line-height: 1.05;
+  color: var(--ivory);
+  margin: 1.5rem 0 0.5rem;
+}
+.founder-name em {
+  font-style: italic;
+  color: var(--gold);
+}
+.founder-role {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.5rem;
+  color: var(--moss);
+  margin-bottom: 0.5rem;
+}
+.founder-profession {
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--ivory);
+  opacity: 0.7;
+  margin-bottom: 3rem;
+}
+.founder-block {
+  margin-bottom: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--hairline);
+}
+.founder-block-title {
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.5rem;
+  font-weight: 500;
+}
+.founder-block li {
+  position: relative;
+  padding: 0.95rem 0 0.95rem 1.5rem;
+  font-size: 0.95rem;
+  color: var(--ivory);
+  opacity: 0.88;
+  border-bottom: 1px solid var(--hairline);
+  line-height: 1.5;
+}
+.founder-block li:last-child { border-bottom: none; }
+.founder-block li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 1.4rem;
+  width: 6px;
+  height: 6px;
+  background: var(--gold);
+  border-radius: 50%;
+}
+.founder-block li .role {
+  display: block;
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  color: var(--moss);
+  font-size: 1rem;
+  margin-top: 0.25rem;
+}
+@media (max-width: 900px) {
+  .founder-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .founder-portrait-wrap { position: relative; top: 0; max-width: 380px; margin: 0 auto; }
+  .founder-portrait-badge { width: 80px; height: 80px; top: -1.5rem; right: -1rem; }
+}
+
+/* Stacked cards (vision-mission) */
+.vision-mission {
+  background: var(--jungle-primary);
+  border-top: 1px solid var(--hairline);
+  padding: 8rem 2rem 0;
+}
+.cardstack {
+  position: relative;
+  height: 500vh;
+}
+.cardstack-pin {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 2rem;
+}
+.cardstack-card {
+  position: absolute;
+  width: min(1100px, 92vw);
+  height: min(70vh, 600px);
+  background: var(--jungle-mid);
+  border: 1px solid var(--hairline-strong);
+  border-radius: 4px;
+  padding: 4rem;
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 3rem;
+  align-items: center;
+  box-shadow: 0 40px 80px -20px rgba(0,0,0,0.6);
+  will-change: transform, opacity;
+}
+.cardstack-card-left {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.cardstack-card-index {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 5rem;
+  font-style: italic;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 1rem;
+}
+.cardstack-card-eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--moss);
+}
+.cardstack-card-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--ivory);
+  margin: 1rem 0 1.5rem;
+}
+.cardstack-card-title em {
+  font-style: italic;
+  color: var(--gold);
+}
+.cardstack-card-body p {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: var(--ivory);
+  opacity: 0.85;
+  margin-bottom: 1.25rem;
+}
+.cardstack-card-body p:last-child { margin-bottom: 0; }
+.cardstack-card-body p strong {
+  color: var(--gold);
+  font-weight: 500;
+  font-style: italic;
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.1rem;
+}
+@media (max-width: 800px) {
+  .cardstack-card {
+    grid-template-columns: 1fr;
+    padding: 2.5rem;
+    gap: 1.5rem;
+    height: min(85vh, 700px);
+  }
+  .cardstack-card-index { font-size: 3rem; }
+  .cardstack { height: 600vh; }
+}
+
+/* Practice horizontal pin */
+.practice {
+  background: var(--jungle-deep);
+  border-top: 1px solid var(--hairline);
+  padding: 8rem 0 0;
+}
+.practice-header {
+  padding: 0 2rem 4rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.pin-viewport { position: relative; width: 100%; }
+.pin-sticky {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.pin-track {
+  display: flex;
+  gap: 2rem;
+  padding: 0 6rem;
+  align-items: center;
+  height: 100%;
+  will-change: transform;
+}
+.pin-card {
+  flex-shrink: 0;
+  width: 360px;
+  height: 70vh;
+  max-height: 580px;
+  background: var(--jungle-primary);
+  border: 1px solid var(--hairline);
+  border-radius: 4px;
+  padding: 2.5rem;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 400ms var(--ease-quiet), transform 200ms var(--ease-quiet);
+  will-change: transform;
+}
+.pin-card:hover { border-color: var(--gold); }
+.pin-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--gold), transparent);
+  opacity: 0;
+  transition: opacity 400ms var(--ease-quiet);
+}
+.pin-card:hover::before { opacity: 1; }
+.pin-card-index {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 2.5rem;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 1rem;
+}
+.pin-card-category {
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--moss);
+  margin-bottom: 1rem;
+}
+.pin-card-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  font-weight: 500;
+  line-height: 1.1;
+  color: var(--ivory);
+  margin-bottom: 2rem;
+}
+.pin-card-list { margin-top: auto; }
+.pin-card-list li {
+  padding: 0.875rem 0;
+  border-top: 1px solid var(--hairline);
+  font-size: 0.9rem;
+  color: var(--ivory);
+  opacity: 0.85;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  line-height: 1.4;
+}
+.pin-card-list li::before {
+  content: '';
+  width: 4px;
+  height: 4px;
+  background: var(--gold);
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+.pin-progress-wrap {
+  position: absolute;
+  bottom: 3rem;
+  left: 6rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  z-index: 5;
+}
+.pin-progress {
+  width: 12rem;
+  height: 1px;
+  background: var(--hairline-strong);
+  position: relative;
+}
+.pin-progress-fill {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  width: 0;
+  background: var(--gold);
+  transition: width 100ms linear;
+}
+.pin-progress-label {
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--ivory);
+  opacity: 0.6;
+}
+@media (max-width: 1024px) {
+  .pin-viewport { height: auto !important; }
+  .pin-sticky {
+    position: relative;
+    height: auto;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 2rem;
+  }
+  .pin-track {
+    transform: none !important;
+    padding: 0 1.5rem 2rem;
+    gap: 1rem;
+  }
+  .pin-card {
+    width: 85vw;
+    height: 480px;
+    scroll-snap-align: start;
+    padding: 2rem;
+  }
+  .pin-progress-wrap { display: none; }
+}
+
+/* Advantage grid */
+.advantage {
+  background: var(--jungle-primary);
+  border-top: 1px solid var(--hairline);
+}
+.advantage-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  margin-top: 4rem;
+}
+.advantage-card {
+  background: var(--jungle-mid);
+  border: 1px solid var(--hairline);
+  border-radius: 4px;
+  padding: 3rem;
+  position: relative;
+  transition: border-color 400ms var(--ease-quiet), transform 400ms var(--ease-quiet);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2rem;
+  align-items: start;
+}
+.advantage-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-2px);
+}
+.advantage-card-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 3rem;
+  color: var(--gold);
+  line-height: 1;
+  font-weight: 400;
+}
+.advantage-card-content { border-left: 1px solid var(--hairline-strong); padding-left: 2rem; }
+.advantage-card-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.15;
+  color: var(--ivory);
+  margin-bottom: 1rem;
+}
+.advantage-card-title em { font-style: italic; color: var(--gold); }
+.advantage-card-desc {
+  font-size: 0.925rem;
+  line-height: 1.65;
+  color: var(--ivory);
+  opacity: 0.8;
+}
+@media (max-width: 800px) {
+  .advantage-grid { grid-template-columns: 1fr; }
+  .advantage-card { padding: 2rem; grid-template-columns: 1fr; gap: 1rem; }
+  .advantage-card-content { border-left: none; border-top: 1px solid var(--hairline-strong); padding-left: 0; padding-top: 1.5rem; }
+  .advantage-card-num { font-size: 2.5rem; }
+}
+
+/* Consultation services */
+.consult {
+  background: var(--jungle-deep);
+  border-top: 1px solid var(--hairline);
+}
+.consult-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+  margin-top: 4rem;
+}
+.consult-card {
+  background: var(--jungle-primary);
+  border: 1px solid var(--hairline);
+  border-radius: 4px;
+  padding: 2.5rem;
+  transition: border-color 400ms var(--ease-quiet), transform 400ms var(--ease-quiet);
+  position: relative;
+  overflow: hidden;
+}
+.consult-card:hover {
+  border-color: var(--gold);
+  transform: translateY(-2px);
+}
+.consult-card-num {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.5rem;
+  color: var(--gold);
+  margin-bottom: 1rem;
+}
+.consult-card-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.75rem;
+  font-weight: 500;
+  color: var(--ivory);
+  margin-bottom: 1rem;
+  line-height: 1.15;
+}
+.consult-card-desc {
+  font-size: 0.925rem;
+  color: var(--ivory);
+  opacity: 0.75;
+  line-height: 1.65;
+}
+@media (max-width: 700px) { .consult-grid { grid-template-columns: 1fr; } }
+
+/* Contact */
+.contact {
+  background: var(--jungle-primary);
+  border-top: 1px solid var(--hairline);
+}
+.contact-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 5rem;
+  align-items: start;
+  margin-top: 4rem;
+}
+.contact-info-block {
+  padding: 2rem 0;
+  border-top: 1px solid var(--hairline);
+}
+.contact-info-label {
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1rem;
+}
+.contact-info-value {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem;
+  color: var(--ivory);
+  line-height: 1.4;
+}
+.contact-info-value a:hover { color: var(--gold); }
+.contact-cta-card {
+  background: var(--jungle-mid);
+  border: 1px solid var(--hairline-strong);
+  border-radius: 4px;
+  padding: 3rem;
+  position: sticky;
+  top: 8rem;
+}
+.contact-cta-eyebrow {
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--moss);
+  margin-bottom: 1rem;
+}
+.contact-cta-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2.25rem;
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--ivory);
+  margin-bottom: 1.5rem;
+}
+.contact-cta-title em { font-style: italic; color: var(--gold); }
+.contact-cta-desc {
+  font-size: 0.95rem;
+  color: var(--ivory);
+  opacity: 0.8;
+  margin-bottom: 2rem;
+  line-height: 1.65;
+}
+.contact-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 11px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--jungle-deep);
+  background: var(--gold);
+  padding: 1rem 1.75rem;
+  border-radius: 999px;
+  font-weight: 500;
+  transition: background 300ms var(--ease-quiet), transform 300ms var(--ease-quiet);
+}
+.contact-cta-btn:hover { background: var(--gold-light); transform: translateY(-1px); }
+.contact-cta-btn svg { width: 14px; height: 14px; }
+@media (max-width: 900px) {
+  .contact-grid { grid-template-columns: 1fr; gap: 3rem; }
+  .contact-cta-card { position: relative; top: 0; padding: 2rem; }
+}
+
+/* Footer */
+.footer {
+  background: var(--jungle-deep);
+  border-top: 1px solid var(--hairline);
+  padding: 4rem 2rem 2rem;
+}
+.footer-grid {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 3rem;
+  margin-bottom: 3rem;
+}
+.footer-brand-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.75rem;
+  font-weight: 500;
+  color: var(--ivory);
+  margin-bottom: 0.5rem;
+}
+.footer-brand-name span { color: var(--gold); font-style: italic; font-weight: 400; }
+.footer-brand-slogan {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.125rem;
+  color: var(--moss);
+  margin-bottom: 1.5rem;
+}
+.footer-brand-desc {
+  font-size: 0.875rem;
+  color: var(--ivory);
+  opacity: 0.6;
+  line-height: 1.6;
+  max-width: 320px;
+}
+.footer-col-title {
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--gold);
+  margin-bottom: 1.5rem;
+  font-weight: 500;
+}
+.footer-col li {
+  margin-bottom: 0.875rem;
+  font-size: 0.875rem;
+  color: var(--ivory);
+  opacity: 0.75;
+}
+.footer-col li a:hover { color: var(--gold); }
+.footer-bottom {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding-top: 2rem;
+  border-top: 1px solid var(--hairline);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 12px;
+  color: var(--ivory);
+  opacity: 0.5;
+  letter-spacing: 0.05em;
+}
+@media (max-width: 800px) {
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 2rem; }
+  .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  .hero-portrait img, .founder-portrait img { animation: none; }
+  .leaf.sway .leaf-card { animation: none; }
+  .founder-portrait-badge svg { animation: none; }
+  .hero-scroll-line { animation: none; }
+}
+
+/* Touch device */
+@media (pointer: coarse) {
+  .leaf { transition: opacity 1200ms ease; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav" id="nav">
+  <a href="#top" class="nav-logo">FS<span>&</span>Partners</a>
+  <ul class="nav-links">
+    <li><a href="#firm">Firma</a></li>
+    <li><a href="#founder">Pendiri</a></li>
+    <li><a href="#vision">Visi</a></li>
+    <li><a href="#practice">Praktik</a></li>
+    <li><a href="#advantage">Keunggulan</a></li>
+    <li><a href="#contact">Kontak</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Konsultasi</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero is-in" id="top">
+  <div class="leaf leaf-1 sway" data-base-rot="-6">
+    <div class="leaf-card"><div class="latin">Justitia</div><div class="sub">Keadilan</div></div>
+  </div>
+  <div class="leaf leaf-2 sway" data-base-rot="4">
+    <div class="leaf-card"><div class="latin">Veritas</div><div class="sub">Kebenaran</div></div>
+  </div>
+  <div class="leaf leaf-3 sway" data-base-rot="-3">
+    <div class="leaf-card"><div class="latin">Aequitas</div><div class="sub">Kewajaran</div></div>
+  </div>
+  <div class="leaf leaf-4 sway" data-base-rot="7">
+    <div class="leaf-card"><div class="latin">Lex</div><div class="sub">Hukum</div></div>
+  </div>
+  <div class="leaf leaf-5 sway" data-base-rot="-5">
+    <div class="leaf-card"><div class="latin">Ius</div><div class="sub">Hak</div></div>
+  </div>
+
+  <div class="hero-grid">
+    <div class="hero-content">
+      <div class="eyebrow">Firma Hukum · Jakarta Selatan</div>
+      <h1 class="hero-title">
+        <span class="line-mask"><span class="inner">Fadhli Suhandrie</span></span>
+        <span class="line-mask"><span class="inner"><em>&amp; Partners</em></span></span>
+      </h1>
+      <div class="hero-slogan fade-up" style="--i:0">Profesional Berintegritas</div>
+      <div class="hero-meta fade-up" style="--i:1">
+        <span>Sejak 2024</span>
+        <span class="dot">·</span>
+        <span>Advokat &amp; Konsultan Hukum</span>
+        <span class="dot">·</span>
+        <span>Jakarta Selatan</span>
+      </div>
+    </div>
+    <div class="hero-portrait-wrap fade-up" style="--i:2">
+      <div class="hero-portrait">
+        <img src="https://z-cdn-media.chatglm.cn/files/55d547b7-e070-46ba-8a83-d1259a3e6570.jpg?auth_key=1884136433-1a1be4b41c1049439990e0fc76bc7559-0-5014d7933bb18b5f4ab793dffea9b8de" alt="Muhammad Fadhli, S.H. — Founder & Managing Partner Fadhli Suhandrie & Partners" loading="eager">
+      </div>
+      <div class="hero-portrait-frame"></div>
+      <div class="hero-portrait-label">Muhammad Fadhli, S.H. — Founder</div>
+    </div>
+  </div>
+
+  <div class="hero-scroll">
+    <div class="hero-scroll-text">Gulir</div>
+    <div class="hero-scroll-line"></div>
+  </div>
+</section>
+
+<!-- FIRM INTRO -->
+<section class="firm-intro" id="firm" data-reveal>
+  <div class="container">
+    <div class="firm-intro-grid">
+      <div>
+        <div class="eyebrow">Tentang Firma</div>
+        <h2 class="section-title">
+          <span class="line-mask"><span class="inner">Firma hukum yang</span></span>
+          <span class="line-mask"><span class="inner"><em>mengutamakan kepentingan</em></span></span>
+          <span class="line-mask"><span class="inner">klien di atas segalanya.</span></span>
+        </h2>
+      </div>
+      <div>
+        <p class="section-intro fade-up">
+          Fadhli Suhandrie &amp; Partners adalah firma hukum yang lahir dari komitmen untuk menghadirkan solusi hukum yang profesional, berintegritas, dan bernilai bagi masyarakat maupun dunia usaha. Kami percaya bahwa setiap perkara memiliki konteks, kepentingan, dan nuansa yang unik — karenanya setiap strategi disusun secara cermat, terukur, dan berorientasi pada hasil.
+        </p>
+        <p class="section-intro fade-up" style="--i:1; margin-top: 1.5rem;">
+          Dengan pengalaman dalam litigasi perdata, pidana, tata usaha negara, hukum pertanahan, hukum bisnis, hingga hukum keluarga, kami hadir sebagai mitra hukum yang dipercaya — mendampingi klien sejak konsultasi pertama hingga penyelesaian perkara.
+        </p>
+        <div class="firm-intro-stat fade-up" style="--i:2">
+          <div>
+            <div class="firm-intro-stat-num">07</div>
+            <div class="firm-intro-stat-label">Bidang Praktik</div>
+          </div>
+          <div>
+            <div class="firm-intro-stat-num">03</div>
+            <div class="firm-intro-stat-label">Organisasi Profesi</div>
+          </div>
+          <div>
+            <div class="firm-intro-stat-num">24<span style="font-size: 1.5rem;">/7</span></div>
+            <div class="firm-intro-stat-label">Pendampingan Klien</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PHILOSOPHY -->
+<section class="philosophy" data-reveal>
+  <div class="container-narrow">
+    <blockquote class="philosophy-quote fade-up">
+      Hukum bukan sekadar aturan tertulis — ia instrumen untuk mewujudkan keadilan. Setiap perkara adalah komitmen, setiap klien adalah mitra.
+      <cite class="philosophy-attr">— Filosofi Firma</cite>
+    </blockquote>
+  </div>
+</section>
+
+<!-- FOUNDER -->
+<section class="founder" id="founder" data-reveal>
+  <div class="container">
+    <div class="founder-grid">
+      <div class="founder-portrait-wrap fade-up">
+        <div class="founder-portrait">
+          <img src="https://z-cdn-media.chatglm.cn/files/30d65b1d-c981-4035-99d5-0d45bdb451fc.jpg?auth_key=1884136433-8a46d57c39cf4b27a87ba4e7f66bdb6b-0-7e9795d089b55bffa46f153fe82198c8" alt="Muhammad Fadhli, S.H. dalam busana advokat" loading="lazy">
+          <div class="founder-portrait-badge">
+            <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+              <defs>
+                <path id="circle-path" d="M 50,50 m -38,0 a 38,38 0 1,1 76,0 a 38,38 0 1,1 -76,0" />
+              </defs>
+              <text>
+                <textPath href="#circle-path">FS &amp; PARTNERS · EST. 2024 · JAKARTA · </textPath>
+              </text>
+              <circle cx="50" cy="50" r="3" fill="#C9A227" />
+            </svg>
+          </div>
+        </div>
+        <div class="founder-portrait-caption">Dalam Sidang · Pengadilan</div>
+      </div>
+      <div class="founder-info">
+        <div class="eyebrow">Profil Pendiri</div>
+        <h2 class="founder-name">
+          <span class="line-mask"><span class="inner">Muhammad</span></span>
+          <span class="line-mask"><span class="inner"><em>Fadhli</em>, S.H.</span></span>
+        </h2>
+        <div class="founder-role fade-up">Founder &amp; Managing Partner</div>
+        <div class="founder-profession fade-up" style="--i:1">Fadhli Suhandrie &amp; Partners · Advokat dan Konsultan Hukum</div>
+
+        <div class="founder-block fade-up" style="--i:2">
+          <div class="founder-block-title">Pendidikan</div>
+          <ul>
+            <li>Sarjana Hukum (S.H.)<span class="role">Universitas Nasional</span></li>
+            <li>Magister Hukum (M.H.)<span class="role">Universitas Nasional</span></li>
+            <li>Pendidikan Khusus Profesi Advokat (PKPA)<span class="role">Federasi Advokat Republik Indonesia (FERARI)</span></li>
+            <li>Ujian Profesi Advokat (UPA)<span class="role">Federasi Advokat Republik Indonesia (FERARI)</span></li>
+          </ul>
+        </div>
+
+        <div class="founder-block fade-up" style="--i:3">
+          <div class="founder-block-title">Bidang Keahlian</div>
+          <ul>
+            <li>Litigasi Perdata</li>
+            <li>Litigasi Tata Usaha Negara</li>
+            <li>Litigasi Pidana</li>
+            <li>Hukum Pertanahan</li>
+            <li>Hukum Bisnis dan Perjanjian</li>
+            <li>Hukum Keluarga</li>
+          </ul>
+        </div>
+
+        <div class="founder-block fade-up" style="--i:4">
+          <div class="founder-block-title">Keanggotaan Organisasi</div>
+          <ul>
+            <li>Wakil Sekretaris Jendral DPP FERARI<span class="role">Periode 2024–2029</span></li>
+            <li>Direktur Hukum Perdata<span class="role">YLBH Garuda Kencana Indonesia</span></li>
+            <li>Ketua Bidang Advokasi dan Pelatihan FSB P4K Sarbumusi<span class="role">Periode 2023–2028</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VISION MISSION -->
+<section class="vision-mission" id="vision" data-reveal>
+  <div class="container">
+    <div class="eyebrow">Visi — Misi</div>
+    <h2 class="section-title">
+      <span class="line-mask"><span class="inner">Arah, komitmen,</span></span>
+      <span class="line-mask"><span class="inner">dan <em>landasan kerja</em></span></span>
+      <span class="line-mask"><span class="inner">firma hukum kami.</span></span>
+    </h2>
+  </div>
+
+  <div class="cardstack" id="cardstack-vm" style="margin-top: 4rem;">
+    <div class="cardstack-pin" id="cardstack-vm-pin">
+      <div class="cardstack-card">
+        <div class="cardstack-card-left">
+          <div class="cardstack-card-index">I</div>
+          <div class="cardstack-card-eyebrow">Visi</div>
+        </div>
+        <div class="cardstack-card-body">
+          <h3 class="cardstack-card-title">Menjadi firma hukum yang <em>unggul</em> dalam memberikan solusi hukum.</h3>
+          <p>Menjadi firma hukum yang unggul dalam memberikan solusi hukum yang <strong>profesional, berintegritas, dan bernilai</strong> bagi masyarakat maupun dunia usaha.</p>
+        </div>
+      </div>
+
+      <div class="cardstack-card">
+        <div class="cardstack-card-left">
+          <div class="cardstack-card-index">II</div>
+          <div class="cardstack-card-eyebrow">Misi · Inovasi &amp; Standar</div>
+        </div>
+        <div class="cardstack-card-body">
+          <h3 class="cardstack-card-title">Solusi <em>inovatif</em> dengan standar profesionalisme yang dijaga.</h3>
+          <p><strong>Inovasi yang tepat sasaran.</strong> Menghadirkan solusi hukum yang inovatif, komprehensif, dan tepat sasaran untuk setiap perkara yang ditangani.</p>
+          <p><strong>Standar yang dijaga.</strong> Menjaga standar profesionalisme dan integritas serta kerahasiaan dalam setiap aspek pelayanan hukum.</p>
+        </div>
+      </div>
+
+      <div class="cardstack-card">
+        <div class="cardstack-card-left">
+          <div class="cardstack-card-index">III</div>
+          <div class="cardstack-card-eyebrow">Misi · Kepercayaan &amp; Mitra</div>
+        </div>
+        <div class="cardstack-card-body">
+          <h3 class="cardstack-card-title">Hubungan yang dibangun atas <em>kepercayaan</em>.</h3>
+          <p><strong>Kepercayaan &amp; transparansi.</strong> Membangun hubungan yang didasarkan pada kepercayaan, komunikasi yang transparan, dan pelayanan yang responsif.</p>
+          <p><strong>Mitra yang dipercaya.</strong> Menjadi mitra hukum yang dipercaya dalam mendukung kepastian hukum dan keberlanjutan usaha klien.</p>
+        </div>
+      </div>
+
+      <div class="cardstack-card">
+        <div class="cardstack-card-left">
+          <div class="cardstack-card-index">IV</div>
+          <div class="cardstack-card-eyebrow">Misi · Kontribusi</div>
+        </div>
+        <div class="cardstack-card-body">
+          <h3 class="cardstack-card-title">Berkontribusi pada <em>penegakan hukum</em> dan perlindungan hak masyarakat.</h3>
+          <p>Berkontribusi dalam penegakan hukum serta mewujudkan <strong>kepastian, keadilan, dan perlindungan hak</strong> bagi masyarakat — sebagai bagian dari tanggung jawab profesi advokat terhadap bangsa dan negara.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRACTICE AREAS -->
+<section class="practice" id="practice" data-reveal>
+  <div class="practice-header">
+    <div class="eyebrow">Bidang Praktik Hukum</div>
+    <h2 class="section-title">
+      <span class="line-mask"><span class="inner">Tujuh pilar praktik</span></span>
+      <span class="line-mask"><span class="inner"><em>hukum</em> yang kami layani.</span></span>
+    </h2>
+    <p class="section-intro fade-up">Dari litigasi hingga konsultasi preventif, kami menangani setiap perkara dengan pendekatan komprehensif — menggabungkan analisis hukum yang mendalam dengan pemahaman konteks bisnis dan kepentingan klien.</p>
+  </div>
+
+  <div class="pin-viewport" id="pin-viewport">
+    <div class="pin-sticky" id="pin-sticky">
+      <div class="pin-track" id="pin-track">
+        <div class="pin-card">
+          <div class="pin-card-index">01</div>
+          <div class="pin-card-category">Litigasi · Perdata</div>
+          <h3 class="pin-card-title">Hukum Perdata</h3>
+          <ul class="pin-card-list">
+            <li>Wanprestasi</li>
+            <li>Perbuatan Melawan Hukum (PMH)</li>
+          </ul>
+        </div>
+        <div class="pin-card">
+          <div class="pin-card-index">02</div>
+          <div class="pin-card-category">Litigasi · Pidana</div>
+          <h3 class="pin-card-title">Hukum Pidana</h3>
+          <ul class="pin-card-list">
+            <li>Pendampingan tahap penyelidikan, penyidikan, hingga persidangan</li>
+            <li>Penyusunan laporan polisi</li>
+          </ul>
+        </div>
+        <div class="pin-card">
+          <div class="pin-card-index">03</div>
+          <div class="pin-card-category">Pertanahan · Properti</div>
+          <h3 class="pin-card-title">Hukum Pertanahan &amp; Properti</h3>
+          <ul class="pin-card-list">
+            <li>Sengketa kepemilikan tanah</li>
+            <li>Sengketa jual beli tanah</li>
+            <li>Sengketa waris atas tanah</li>
+            <li>Pendampingan proses di BPN</li>
+          </ul>
+        </div>
+        <div class="pin-card">
+          <div class="pin-card-index">04</div>
+          <div class="pin-card-category">Bisnis · Korporasi</div>
+          <h3 class="pin-card-title">Hukum Bisnis &amp; Korporasi</h3>
+          <ul class="pin-card-list">
+            <li>Penyusunan dan review kontrak</li>
+            <li>Legal opinion</li>
+            <li>Legal due diligence</li>
+          </ul>
+        </div>
+        <div class="pin-card">
+          <div class="pin-card-index">05</div>
+          <div class="pin-card-category">Keluarga · Waris</div>
+          <h3 class="pin-card-title">Hukum Keluarga</h3>
+          <ul class="pin-card-list">
+            <li>Perceraian</li>
+            <li>Harta bersama (gono-gini)</li>
+            <li>Hak asuh anak</li>
+            <li>Waris</li>
+          </ul>
+        </div>
+        <div class="pin-card">
+          <div class="pin-card-index">06</div>
+          <div class="pin-card-category">Non-Litigasi · Sengketa</div>
+          <h3 class="pin-card-title">Penyelesaian Sengketa Non-Litigasi</h3>
+          <ul class="pin-card-list">
+            <li>Mediasi</li>
+            <li>Negosiasi</li>
+          </ul>
+        </div>
+        <div class="pin-card">
+          <div class="pin-card-index">07</div>
+          <div class="pin-card-category">Konsultasi · Advisory</div>
+          <h3 class="pin-card-title">Layanan Konsultasi Hukum</h3>
+          <ul class="pin-card-list">
+            <li>Konsultasi hukum perorangan</li>
+            <li>Konsultasi hukum perusahaan</li>
+            <li>Pendapat hukum (Legal Opinion)</li>
+            <li>Penyusunan dokumen hukum</li>
+          </ul>
+        </div>
+      </div>
+      <div class="pin-progress-wrap">
+        <div class="pin-progress-label">Gulir</div>
+        <div class="pin-progress"><div class="pin-progress-fill" id="pin-progress-fill"></div></div>
+        <div class="pin-progress-label">07 Bidang</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ADVANTAGE -->
+<section class="advantage" id="advantage" data-reveal>
+  <div class="container">
+    <div class="eyebrow">Keunggulan Firma</div>
+    <h2 class="section-title">
+      <span class="line-mask"><span class="inner">Tujuh prinsip yang</span></span>
+      <span class="line-mask"><span class="inner"><em>membedakan</em> layanan kami.</span></span>
+    </h2>
+
+    <div class="advantage-grid">
+      <div class="advantage-card fade-up" style="--i:0">
+        <div class="advantage-card-num">01</div>
+        <div class="advantage-card-content">
+          <h3 class="advantage-card-title">Profesional <em>Berintegritas</em></h3>
+          <p class="advantage-card-desc">FS &amp; Partners menjunjung tinggi profesionalisme, integritas, dan etika profesi dalam setiap pemberian layanan hukum.</p>
+        </div>
+      </div>
+      <div class="advantage-card fade-up" style="--i:1">
+        <div class="advantage-card-num">02</div>
+        <div class="advantage-card-content">
+          <h3 class="advantage-card-title">Strategi Hukum yang <em>Tepat</em></h3>
+          <p class="advantage-card-desc">Setiap perkara dianalisis secara komprehensif untuk menghasilkan strategi hukum yang efektif, terukur, dan sesuai dengan kepentingan hukum klien.</p>
+        </div>
+      </div>
+      <div class="advantage-card fade-up" style="--i:2">
+        <div class="advantage-card-num">03</div>
+        <div class="advantage-card-content">
+          <h3 class="advantage-card-title">Pendampingan <em>Menyeluruh</em></h3>
+          <p class="advantage-card-desc">Pendampingan sejak tahap konsultasi, negosiasi, penyusunan dokumen, hingga proses penyelesaian sengketa di pengadilan maupun di luar pengadilan.</p>
+        </div>
+      </div>
+      <div class="advantage-card fade-up" style="--i:3">
+        <div class="advantage-card-num">04</div>
+        <div class="advantage-card-content">
+          <h3 class="advantage-card-title">Responsif dan <em>Komunikatif</em></h3>
+          <p class="advantage-card-desc">FS &amp; Partners mengutamakan komunikasi yang terbuka, cepat, dan informatif agar klien selalu mengetahui perkembangan penanganan perkara.</p>
+        </div>
+      </div>
+      <div class="advantage-card fade-up" style="--i:4">
+        <div class="advantage-card-num">05</div>
+        <div class="advantage-card-content">
+          <h3 class="advantage-card-title">Berorientasi pada <em>Solusi</em></h3>
+          <p class="advantage-card-desc">FS &amp; Partners tidak hanya memberikan pendapat hukum, tetapi juga menawarkan solusi yang praktis dan efisien untuk kepentingan hukum klien.</p>
+        </div>
+      </div>
+      <div class="advantage-card fade-up" style="--i:5">
+        <div class="advantage-card-num">06</div>
+        <div class="advantage-card-content">
+          <h3 class="advantage-card-title">Menjaga <em>Kerahasiaan</em> Klien</h3>
+          <p class="advantage-card-desc">Seluruh informasi dan dokumen klien dijaga kerahasiaannya sesuai dengan etika profesi advokat.</p>
+        </div>
+      </div>
+      <div class="advantage-card fade-up" style="--i:6" style="grid-column: span 2;">
+        <div class="advantage-card-num">07</div>
+        <div class="advantage-card-content">
+          <h3 class="advantage-card-title">Komitmen terhadap <em>Kualitas Layanan</em></h3>
+          <p class="advantage-card-desc">FS &amp; Partners berkomitmen memberikan layanan hukum yang berkualitas dan akuntabel untuk menjaga hak dan kepentingan hukum klien.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONSULTATION -->
+<section class="consult" id="consult" data-reveal>
+  <div class="container">
+    <div class="eyebrow">Layanan Konsultasi Hukum</div>
+    <h2 class="section-title">
+      <span class="line-mask"><span class="inner">Pendampingan hukum</span></span>
+      <span class="line-mask"><span class="inner">untuk <em>individu</em> maupun</span></span>
+      <span class="line-mask"><span class="inner">badan usaha.</span></span>
+    </h2>
+
+    <div class="consult-grid">
+      <div class="consult-card fade-up" style="--i:0">
+        <div class="consult-card-num">01</div>
+        <h3 class="consult-card-title">Konsultasi Hukum Perorangan</h3>
+        <p class="consult-card-desc">Pendampingan hukum bagi individu yang menghadapi persoalan hukum perdata, pidana, keluarga, atau pertanahan — disampaikan dalam bahasa yang jelas dan langkah yang terukur.</p>
+      </div>
+      <div class="consult-card fade-up" style="--i:1">
+        <div class="consult-card-num">02</div>
+        <h3 class="consult-card-title">Konsultasi Hukum Perusahaan</h3>
+        <p class="consult-card-desc">Pendampingan hukum bagi badan usaha dan korporasi — mencakup review kontrak, kepatuhan regulasi, dan strategi hukum untuk mendukung keberlanjutan usaha.</p>
+      </div>
+      <div class="consult-card fade-up" style="--i:2">
+        <div class="consult-card-num">03</div>
+        <h3 class="consult-card-title">Pendapat Hukum (Legal Opinion)</h3>
+        <p class="consult-card-desc">Analisis hukum tertulis atas isu spesifik — disusun berdasarkan riset peraturan, yurisprudensi, dan doktrin yang relevan, untuk memberikan kepastian hukum kepada klien.</p>
+      </div>
+      <div class="consult-card fade-up" style="--i:3">
+        <div class="consult-card-num">04</div>
+        <h3 class="consult-card-title">Penyusunan Dokumen Hukum</h3>
+        <p class="consult-card-desc">Penyusunan dan review kontrak, perjanjian, akta, serta dokumen legal lainnya — dirancang untuk melindungi kepentingan klien dan meminimalkan risiko sengketa di kemudian hari.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact" data-reveal>
+  <div class="container">
+    <div class="eyebrow">Hubungi Kami</div>
+    <h2 class="section-title">
+      <span class="line-mask"><span class="inner">Mulai konsultasi</span></span>
+      <span class="line-mask"><span class="inner"><em>hukum</em> Anda hari ini.</span></span>
+    </h2>
+
+    <div class="contact-grid">
+      <div class="contact-info">
+        <div class="contact-info-block fade-up" style="--i:0">
+          <div class="contact-info-label">Alamat Kantor</div>
+          <div class="contact-info-value">
+            Jl. Siaga Raya No.87 lot 102 lantai 2<br>
+            RT.19/RW.1, Kel. Pejaten Barat<br>
+            Kec. Pasar Minggu, Kota Jakarta Selatan<br>
+            Daerah Khusus Ibukota Jakarta 12510
+          </div>
+        </div>
+        <div class="contact-info-block fade-up" style="--i:1">
+          <div class="contact-info-label">Jam Operasional</div>
+          <div class="contact-info-value">
+            Senin — Jumat · 09.00 – 17.00 WIB<br>
+            Sabtu · By appointment
+          </div>
+        </div>
+        <div class="contact-info-block fade-up" style="--i:2">
+          <div class="contact-info-label">Konsultasi &amp; Janji Temu</div>
+          <div class="contact-info-value">
+            <a href="https://wa.me/6287717670444" target="_blank" rel="noopener">+62 800-0000-0000</a><br>
+            <a href="mailto:info@fsp-law.id">info@fsp-law.id</a>
+          </div>
+        </div>
+      </div>
+      <div class="contact-cta-card fade-up" style="--i:3">
+        <div class="contact-cta-eyebrow">Konsultasi Awal</div>
+        <h3 class="contact-cta-title">Percakapan pertama <em>gratis</em>, tanpa kewajiban.</h3>
+        <p class="contact-cta-desc">Sampaikan secara singkat persoalan hukum yang Anda hadapi. Kami akan merespons dalam 1×24 jam dengan langkah selanjutnya — termasuk perkiraan ruang lingkup, waktu, dan pendekatan yang kami rekomendasikan.</p>
+        <a href="https://wa.me/6287717670444" target="_blank" rel="noopener" class="contact-cta-btn">
+          <span>Mulai Konsultasi</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="5" y1="12" x2="19" y2="12"></line>
+            <polyline points="12 5 19 12 12 19"></polyline>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <div class="footer-brand-name">Fadhli Suhandrie <span>&amp;</span> Partners</div>
+      <div class="footer-brand-slogan">Profesional Berintegritas</div>
+      <p class="footer-brand-desc">Firma hukum di Jakarta Selatan yang menghadirkan solusi hukum inovatif, komprehensif, dan tepat sasaran bagi masyarakat maupun dunia usaha.</p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Navigasi</div>
+      <ul>
+        <li><a href="#firm">Tentang Firma</a></li>
+        <li><a href="#founder">Profil Pendiri</a></li>
+        <li><a href="#vision">Visi &amp; Misi</a></li>
+        <li><a href="#practice">Bidang Praktik</a></li>
+        <li><a href="#advantage">Keunggulan</a></li>
+        <li><a href="#contact">Kontak</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Praktik Hukum</div>
+      <ul>
+        <li><a href="#practice">Hukum Perdata</a></li>
+        <li><a href="#practice">Hukum Pidana</a></li>
+        <li><a href="#practice">Hukum Pertanahan</a></li>
+        <li><a href="#practice">Hukum Korporasi</a></li>
+        <li><a href="#practice">Hukum Keluarga</a></li>
+        <li><a href="#practice">Konsultasi Hukum</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Kontak</div>
+      <ul>
+        <li>Jl. Siaga Raya No.87</li>
+        <li>Lot 102, Lantai 2</li>
+        <li>Pejaten Barat, Pasar Minggu</li>
+        <li>Jakarta Selatan 12510</li>
+        <li><a href="https://wa.me/6287717670444" target="_blank" rel="noopener">WhatsApp</a></li>
+        <li><a href="mailto:info@fsp-law.id">info@fsp-law.id</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div>© 2024 Fadhli Suhandrie &amp; Partners. Hak cipta dilindungi.</div>
+    <div>Advokat &amp; Konsultan Hukum · Jakarta Selatan</div>
+  </div>
+</footer>
+
+<script>
+(function() {
+  'use strict';
+
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isTouch = window.matchMedia('(pointer: coarse)').matches;
+
+  // ===== Lenis smooth scroll =====
+  let lenis = null;
+  if (typeof Lenis !== 'undefined' && !prefersReducedMotion) {
+    lenis = new Lenis({
+      duration: 1.2,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+      smoothTouch: false
+    });
+    function raf(time) {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    }
+    requestAnimationFrame(raf);
+  }
+
+  // ===== GSAP ScrollTrigger registration =====
+  if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+    gsap.registerPlugin(ScrollTrigger);
+    if (lenis) {
+      lenis.on('scroll', ScrollTrigger.update);
+      gsap.ticker.add((time) => { lenis.raf(time * 1000); });
+      gsap.ticker.lagSmoothing(0);
+    }
+  }
+
+  // ===== Nav scrolled state =====
+  const nav = document.getElementById('nav');
+  function updateNav() {
+    if (window.scrollY > 60) nav.classList.add('scrolled');
+    else nav.classList.remove('scrolled');
+  }
+  window.addEventListener('scroll', updateNav, { passive: true });
+  updateNav();
+
+  // ===== Set --i on line-mask inner elements =====
+  document.querySelectorAll('.section-title, .founder-name, .hero-title').forEach(group => {
+    group.querySelectorAll(':scope > .line-mask .inner').forEach((el, i) => {
+      el.style.setProperty('--i', i);
+    });
+  });
+
+  // ===== IntersectionObserver for [data-reveal] =====
+  const revealObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-in');
+        revealObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+
+  document.querySelectorAll('[data-reveal]').forEach(el => revealObserver.observe(el));
+
+  // ===== Hero scattered leaves =====
+  const leaves = document.querySelectorAll('.leaf');
+  leaves.forEach((leaf) => {
+    const rot = parseFloat(leaf.dataset.baseRot || '0');
+    leaf.style.transform = `scale(0.85) rotate(${rot - 5}deg) translate(0, -10px)`;
+    requestAnimationFrame(() => {
+      setTimeout(() => {
+        leaf.classList.add('in');
+        leaf.style.transform = `scale(1) rotate(${rot}deg) translate(0, 0)`;
+      }, 200 + Math.random() * 300);
+    });
+  });
+
+  // Mouse parallax for leaves (desktop only)
+  if (!isTouch && !prefersReducedMotion) {
+    let mx = 0, my = 0, lx = 0, ly = 0;
+    let parallaxActive = false;
+    window.addEventListener('mousemove', (e) => {
+      mx = (e.clientX - window.innerWidth / 2) * 0.018;
+      my = (e.clientY - window.innerHeight / 2) * 0.018;
+    });
+    function tickLeaves() {
+      lx += (mx - lx) * 0.06;
+      ly += (my - ly) * 0.06;
+      if (parallaxActive) {
+        leaves.forEach(leaf => {
+          const rot = parseFloat(leaf.dataset.baseRot || '0');
+          leaf.style.transform = `translate(${lx}px, ${ly}px) rotate(${rot}deg)`;
+        });
+      }
+      requestAnimationFrame(tickLeaves);
+    }
+    setTimeout(() => {
+      parallaxActive = true;
+      tickLeaves();
+    }, 1600);
+  }
+
+  // ===== Stacked cards: Vision-Mission =====
+  function setupStackedCards(container, pinEl, cardSelector) {
+    if (typeof gsap === 'undefined' || typeof ScrollTrigger === 'undefined') return;
+    const cards = container.querySelectorAll(cardSelector);
+    if (!cards.length) return;
+
+    cards.forEach((card, i) => {
+      gsap.set(card, {
+        y: i === 0 ? 0 : window.innerHeight * 0.6,
+        opacity: i === 0 ? 1 : 0,
+        scale: 1,
+        zIndex: i + 1
+      });
+    });
+
+    ScrollTrigger.create({
+      trigger: container,
+      start: 'top top',
+      end: '+=' + (cards.length * 100) + '%',
+      pin: pinEl,
+      pinSpacing: true,
+      scrub: 1,
+      onUpdate: (self) => {
+        const seg = 1 / cards.length;
+        cards.forEach((card, i) => {
+          const inProgress = gsap.utils.clamp(0, 1, (self.progress - (i - 1) * seg) / seg);
+          const outProgress = gsap.utils.clamp(0, 1, (self.progress - i * seg) / seg);
+          if (i === 0) {
+            gsap.set(card, {
+              y: 0,
+              opacity: 1 - outProgress * 0.4,
+              scale: 1 - outProgress * 0.05,
+              filter: `brightness(${1 - outProgress * 0.3})`,
+              zIndex: i + 1
+            });
+          } else {
+            gsap.set(card, {
+              y: (1 - inProgress) * window.innerHeight * 0.6,
+              opacity: inProgress - outProgress * 0.4,
+              scale: 1 - outProgress * 0.05,
+              filter: `brightness(${1 - outProgress * 0.3})`,
+              zIndex: i + 1
+            });
+          }
+        });
+      },
+      onLeaveBack: () => {
+        cards.forEach((card, i) => {
+          gsap.set(card, {
+            y: i === 0 ? 0 : window.innerHeight * 0.6,
+            opacity: i === 0 ? 1 : 0,
+            scale: 1,
+            filter: 'brightness(1)',
+            zIndex: i + 1
+          });
+        });
+      }
+    });
+  }
+
+  const vmStack = document.getElementById('cardstack-vm');
+  const vmPin = document.getElementById('cardstack-vm-pin');
+  if (vmStack && vmPin) setupStackedCards(vmStack, vmPin, '.cardstack-card');
+
+  // ===== Horizontal pin scroll: Practice areas =====
+  function setupPinScroll() {
+    const viewport = document.getElementById('pin-viewport');
+    const sticky = document.getElementById('pin-sticky');
+    const track = document.getElementById('pin-track');
+    const progress = document.getElementById('pin-progress-fill');
+
+    if (!viewport || !track) return;
+    if (window.innerWidth < 1024) return;
+
+    let scrollWidth = 0;
+    let lastY = window.scrollY;
+    let skewTimer;
+    let active = false;
+
+    function recalc() {
+      scrollWidth = track.scrollWidth - window.innerWidth;
+      viewport.style.height = (window.innerHeight + Math.max(0, scrollWidth)) + 'px';
+      if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
+    }
+    recalc();
+    window.addEventListener('resize', () => {
+      if (window.innerWidth >= 1024) recalc();
+      else viewport.style.height = '';
+    });
+
+    function onScroll() {
+      const top = viewport.getBoundingClientRect().top;
+      if (top <= 0 && top >= -scrollWidth) {
+        active = true;
+        const p = (-top) / scrollWidth;
+        track.style.transform = `translate3d(${-p * scrollWidth}px,0,0)`;
+        if (progress) progress.style.width = (p * 100) + '%';
+
+        const v = window.scrollY - lastY;
+        lastY = window.scrollY;
+        const skew = Math.max(-8, Math.min(8, v * 0.4));
+        track.querySelectorAll('.pin-card').forEach(c => {
+          c.style.transform = `skewX(${skew}deg)`;
+        });
+        clearTimeout(skewTimer);
+        skewTimer = setTimeout(() => {
+          track.querySelectorAll('.pin-card').forEach(c => {
+            c.style.transform = 'skewX(0deg)';
+          });
+        }, 180);
+      } else if (active) {
+        active = false;
+        track.querySelectorAll('.pin-card').forEach(c => {
+          c.style.transform = 'skewX(0deg)';
+        });
+      }
+    }
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+  setupPinScroll();
+
+  // ===== Smooth anchor scroll via Lenis =====
+  document.querySelectorAll('a[href^="#"]').forEach(link => {
+    link.addEventListener('click', (e) => {
+      const href = link.getAttribute('href');
+      if (href === '#' || !href) return;
+      const target = document.querySelector(href);
+      if (!target) return;
+      e.preventDefault();
+      if (lenis) {
+        lenis.scrollTo(target, { offset: -60, duration: 1.4 });
+      } else {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // ===== Refresh ScrollTrigger on load (images loaded) =====
+  window.addEventListener('load', () => {
+    if (typeof ScrollTrigger !== 'undefined') ScrollTrigger.refresh();
+  });
+
+})();
+</script>
+</body>
+</html><a href="http://localhost:7700/index.html" style="color: blue; text-decoration: underline;">Buka Halaman Utama</a>
